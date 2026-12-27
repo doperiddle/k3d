@@ -5,9 +5,6 @@ on:
   - workflow_dispatch
 
 env:
-  # Build the main module independently of the documentation module.
-  GOWORK: "off"
-  GOFLAGS: "-mod=readonly"
   IMAGE_REGISTRY: ghcr.io
   IMAGE_BASE_REPO: k3d-io
   IMAGE_PLATFORMS: linux/amd64,linux/arm64,linux/arm/v7
@@ -48,7 +45,7 @@ jobs:
           sudo sysctl fs.inotify.max_user_instances=1280
           sudo sysctl fs.inotify.max_user_watches=655360
           echo "[$(date '+%F %H:%M:%S')] Running E2E tests..."
-          make e2e -e E2E_LOG_LEVEL=trace -e E2E_FAIL_FAST=true -e E2E_K3S_VERSION=+v1.26
+          make e2e -e E2E_LOG_LEVEL=trace -e E2E_FAIL_FAST=true
       # Builds
       - name: Test Platform Builds
         run: make build-cross
