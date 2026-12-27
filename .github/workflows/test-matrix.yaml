@@ -11,9 +11,9 @@ jobs:
         docker_version:
           - "20.10.3"
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
       - name: Setup Docker
-        uses: docker-practice/actions-setup-docker@master
+        uses: docker-practice/actions-setup-docker@509de4a162d8fd24b2721a9fb3721131a6a4776b # master
       - name: Test Docker Version expected to fail
         run: |
           echo "Running test with docker version ${{matrix.docker_version}}"
@@ -39,9 +39,9 @@ jobs:
           - "20.10.17"
           - "23.0.1"
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
       - name: Setup Docker
-        uses: docker-practice/actions-setup-docker@master
+        uses: docker-practice/actions-setup-docker@509de4a162d8fd24b2721a9fb3721131a6a4776b # master
       - name: Test Docker Version expected to pass
         run: |
           echo "Running test with docker version ${{matrix.docker_version}}"
@@ -58,9 +58,9 @@ jobs:
         k3s_channel:
           - "v1.17" 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
       - name: Setup Docker
-        uses: docker-practice/actions-setup-docker@master
+        uses: docker-practice/actions-setup-docker@509de4a162d8fd24b2721a9fb3721131a6a4776b # master
       - name: Test K3s Version expected to fail
         run: |
           echo "Running test with docker version ${{matrix.k3s_channel}}"
@@ -87,9 +87,9 @@ jobs:
           - "v1.25"
           - "v1.26"
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
       - name: Setup Docker
-        uses: docker-practice/actions-setup-docker@master
+        uses: docker-practice/actions-setup-docker@509de4a162d8fd24b2721a9fb3721131a6a4776b # master
       - name: Test K3s Version expected to pass
         run: |
           echo "Running test with K3s version ${{matrix.k3s_channel}}"
