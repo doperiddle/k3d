@@ -9,7 +9,7 @@ ARG GIT_TAG_OVERRIDE
 WORKDIR /app
 RUN mkdir /tmp/empty
 COPY . .
-RUN GOWORK=off make build -e GIT_TAG_OVERRIDE=${GIT_TAG_OVERRIDE} && bin/k3d version
+RUN make build -e GIT_TAG_OVERRIDE=${GIT_TAG_OVERRIDE} && bin/k3d version
 
 #######################################################
 # dind                                                #
